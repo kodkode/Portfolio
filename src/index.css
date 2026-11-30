@@ -90,6 +90,12 @@ body {
   }
 }
 
+/* Outline whose weight follows the type size (the one-line masthead). */
+.text-outline-fluid {
+  -webkit-text-stroke: clamp(1.5px, 0.2vw, 3px) var(--color-ink);
+  color: transparent;
+}
+
 /* --- scroll reveal ---------------------------------------------------------- */
 
 .reveal {

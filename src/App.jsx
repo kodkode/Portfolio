@@ -500,7 +500,7 @@ function Hero() {
   return (
     <section id="top" className="border-b-2 border-ink">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex items-baseline justify-between border-b border-ink/20 py-4">
+        <div className="flex items-baseline justify-between py-4">
           <p className="hero-in font-mono text-xs uppercase tracking-widest text-muted" style={{ animationDelay: '60ms' }}>
             Portfolio — {new Date().getFullYear()} edition
           </p>
@@ -509,25 +509,37 @@ function Hero() {
           </p>
         </div>
 
-        <div ref={parallaxRef} className="py-14 sm:py-20 lg:py-24">
-          <h1 aria-label="KodKode.dev" className="font-display uppercase leading-[0.86] tracking-tight">
-            <span aria-hidden="true" className="hero-in block text-[15.5vw] sm:text-[13vw] lg:text-[10.5rem]" style={{ animationDelay: '150ms' }}>
-              KodKode
-            </span>
-            <span aria-hidden="true" className="hero-in text-outline block text-[15.5vw] sm:text-[13vw] lg:text-[10.5rem]" style={{ animationDelay: '280ms' }}>
-              .dev
-            </span>
-          </h1>
+        <div ref={parallaxRef} className="pb-12 sm:pb-16 lg:pb-20">
+          {/* masthead: the name on one line, edge to edge, ruled above and below */}
+          <p
+            className="hero-in whitespace-nowrap border-y-2 border-ink pt-[clamp(0.75rem,1.4vw,1.25rem)] pb-[clamp(0.875rem,1.7vw,1.5rem)] font-display text-[clamp(2rem,calc((100vw_-_2rem)_*_0.123),9.375rem)] sm:text-[clamp(2rem,calc((100vw_-_4rem)_*_0.123),9.375rem)] uppercase leading-[0.9] tracking-tight"
+            style={{ animationDelay: '150ms' }}
+          >
+            KodKode<span className="text-outline-fluid">.dev</span>
+          </p>
 
-          <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="hero-in max-w-2xl" style={{ animationDelay: '420ms' }}>
-              <p className="text-xl leading-snug sm:text-2xl">
-                I build <em className="font-serif italic text-accent">automation</em> that runs itself,{' '}
-                <em className="font-serif italic text-accent">native apps</em> for Apple platforms, and{' '}
-                <em className="font-serif italic text-accent">AI-assisted workflows</em> — from the
-                enterprise server room to the App Store.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-10 grid gap-10 sm:mt-14 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
+            <h1
+              className="hero-in max-w-[50rem] text-[clamp(1.625rem,3vw,2.75rem)] leading-[1.16] tracking-[-0.02em]"
+              style={{ animationDelay: '280ms' }}
+            >
+              I build <em className="font-serif italic text-accent">automation</em> that runs itself,{' '}
+              <em className="font-serif italic text-accent">native apps</em> for Apple platforms, and{' '}
+              <em className="font-serif italic text-accent">AI-assisted workflows</em> — from the
+              enterprise server room to the App Store.
+            </h1>
+
+            <div className="hero-in flex flex-col items-start gap-7" style={{ animationDelay: '420ms' }}>
+              <ul className="order-2 space-y-1 font-mono text-xs uppercase tracking-widest text-muted lg:order-1">
+                <li>Based in Israel</li>
+                <li>Full stack, floor to cloud</li>
+                <li className="text-ink">
+                  <a href="#contact" className="link-under inline-flex min-h-11 items-center gap-2">
+                    Open to interesting problems <span aria-hidden="true" className="text-accent">●</span>
+                  </a>
+                </li>
+              </ul>
+              <div className="order-1 flex flex-wrap gap-3 lg:order-2">
                 <a
                   href="#work"
                   className="inline-flex min-h-11 items-center gap-3 border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-accent hover:text-ink"
@@ -542,15 +554,6 @@ function Hero() {
                 </a>
               </div>
             </div>
-            <ul className="hero-in space-y-1 font-mono text-xs uppercase tracking-widest text-muted" style={{ animationDelay: '540ms' }}>
-              <li>Based in Israel</li>
-              <li>Full stack, floor to cloud</li>
-              <li className="text-ink">
-                <a href="#contact" className="link-under inline-flex min-h-11 items-center gap-2">
-                  Open to interesting problems <span aria-hidden="true" className="text-accent">●</span>
-                </a>
-              </li>
-            </ul>
           </div>
         </div>
       </div>
