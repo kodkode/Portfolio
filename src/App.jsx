@@ -227,6 +227,13 @@ const NAV = [
 const EMAIL = 'michael@kodkode.dev'
 const GITHUB_URL = 'https://github.com/kodkode'
 
+// The repo cards sit two per row (five on desktop). A last card that would
+// leave empty cells spans the rest of its row instead.
+const LAST_BUILD_SPAN = [
+  PUBLIC_BUILDS.length % 2 === 1 ? 'max-lg:col-span-2' : '',
+  ['', 'lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-2'][PUBLIC_BUILDS.length % 5],
+].join(' ')
+
 /* ===========================================================================
  * Hooks
  * ======================================================================== */
@@ -676,44 +683,47 @@ function Work() {
         ))}
 
         <Reveal id="public-source" className="scroll-mt-16 border-t-2 border-ink py-14 sm:py-20">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-4">
+          {/* heading on top, so the cards get the full width */}
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+            <div>
               <p className="font-mono text-xs uppercase tracking-widest text-accent">Public source</p>
               <h3 className="mt-3 font-display text-3xl uppercase leading-none tracking-tight sm:text-4xl">
-                Everything public,<br />openly inspectable.
+                Everything public, openly inspectable.
               </h3>
+            </div>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="link-under inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-widest"
+            >
+              Browse the GitHub profile <span aria-hidden="true" className="text-accent">↗</span>
+            </a>
+          </div>
+
+          {/* two cards per row on phones and tablets, five on desktop */}
+          <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden border-2 border-ink bg-ink lg:grid-cols-5">
+            {PUBLIC_BUILDS.map((build, i) => (
               <a
-                href={GITHUB_URL}
+                key={build.name}
+                href={build.href}
                 target="_blank"
                 rel="noreferrer"
-                className="link-under mt-6 inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-widest"
+                className={`group/build flex flex-col bg-paper p-4 transition-colors hover:bg-paper-2 sm:p-6 lg:p-5 ${
+                  i === PUBLIC_BUILDS.length - 1 ? LAST_BUILD_SPAN : ''
+                }`}
               >
-                Browse the GitHub profile <span aria-hidden="true" className="text-accent">↗</span>
+                <p className="min-h-[2.75em] font-mono text-[0.6875rem] uppercase leading-snug tracking-widest text-muted sm:min-h-0 sm:text-xs lg:min-h-[2.75em] xl:min-h-0">{build.stack}</p>
+                <h4 className="mt-4 break-words font-display text-[3.9vw] uppercase leading-tight tracking-tight transition-colors group-hover/build:text-accent sm:text-2xl lg:text-[clamp(0.9rem,1.45vw,1.3rem)]">
+                  {build.name}
+                </h4>
+                <p className="mt-2 text-sm leading-snug text-ink-2">{build.description}</p>
+                <p className="mt-auto pt-4 font-mono text-xs uppercase tracking-widest">
+                  <span className="hidden sm:inline lg:hidden xl:inline">Inspect </span>repository{' '}
+                  <span aria-hidden="true" className="text-accent">↗</span>
+                </p>
               </a>
-            </div>
-            <div className={`grid gap-px overflow-hidden border-2 border-ink bg-ink lg:col-span-8 ${PUBLIC_BUILDS.length > 1 ? 'sm:grid-cols-2' : ''}`}>
-              {PUBLIC_BUILDS.map((build, i) => (
-                <a
-                  key={build.name}
-                  href={build.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`group/build min-h-48 bg-paper p-6 transition-colors hover:bg-paper-2 sm:p-8 ${
-                    // an odd card out spans the row, so no empty cell shows through
-                    PUBLIC_BUILDS.length % 2 === 1 && i === PUBLIC_BUILDS.length - 1 ? 'sm:col-span-2' : ''
-                  }`}
-                >
-                  <p className="font-mono text-xs uppercase tracking-widest text-muted">{build.stack}</p>
-                  <h4 className="mt-6 break-words font-display text-2xl uppercase tracking-tight transition-colors group-hover/build:text-accent sm:text-3xl">
-                    {build.name}
-                  </h4>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">{build.description}</p>
-                  <p className="mt-6 font-mono text-xs uppercase tracking-widest">
-                    Inspect repository <span aria-hidden="true" className="text-accent">↗</span>
-                  </p>
-                </a>
-              ))}
-            </div>
+            ))}
           </div>
         </Reveal>
       </div>
