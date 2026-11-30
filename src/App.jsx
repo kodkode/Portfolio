@@ -75,7 +75,8 @@ const PROJECTS = [
       ['STATUS', 'Audited & hardened'],
     ],
     artifact: 'dial',
-    access: 'Private build · security notes available',
+    access: 'Source on GitHub',
+    href: 'https://github.com/kodkode/Passwards',
   },
   {
     no: '04',
@@ -100,12 +101,68 @@ const PROJECTS = [
   },
 ]
 
+// Every public repository on github.com/kodkode. Keep in sync with GitHub:
+// a repo that goes private turns its card into a dead link.
 const PUBLIC_BUILDS = [
   {
-    name: 'FocusTimer',
-    description: 'A focused macOS timer built as a small, complete product.',
+    name: 'TextClipper',
+    description: 'Screen OCR from the menu bar — the source behind textclipper.app.',
     stack: 'Swift · macOS',
-    href: 'https://github.com/kodkode/FocusTimer',
+    href: 'https://github.com/kodkode/textcliper',
+  },
+  {
+    name: 'Passwards',
+    description: 'End-to-end encrypted password manager with CloudKit sync.',
+    stack: 'Swift · CloudKit',
+    href: 'https://github.com/kodkode/Passwards',
+  },
+  {
+    name: 'Vellum',
+    description: 'A Notion-style workspace app for macOS.',
+    stack: 'TypeScript · macOS',
+    href: 'https://github.com/kodkode/vellum',
+  },
+  {
+    name: 'CRM',
+    description: 'IT helpdesk CRM — ticketing with SLAs and attachments, plus customer management.',
+    stack: 'TypeScript · Next.js',
+    href: 'https://github.com/kodkode/CRM',
+  },
+  {
+    name: 'KodeBots',
+    description: 'Bots that work for you on your Mac, with an iPhone app.',
+    stack: 'TypeScript · macOS · iOS',
+    href: 'https://github.com/kodkode/KodeBots',
+  },
+  {
+    name: 'CleanMyMac-s',
+    description: 'A cleanup tool for macOS.',
+    stack: 'Swift · macOS',
+    href: 'https://github.com/kodkode/CleanMyMac-s',
+  },
+  {
+    name: 'Compounder',
+    description: 'Compound-interest and mortgage calculator app.',
+    stack: 'Swift',
+    href: 'https://github.com/kodkode/Compounder',
+  },
+  {
+    name: 'Broadside',
+    description: 'A Battleship-style naval game against the computer, in a single file.',
+    stack: 'TypeScript · Browser',
+    href: 'https://github.com/kodkode/broadside',
+  },
+  {
+    name: 'usage-limits',
+    description: 'A GUI for Claude Code usage limits.',
+    stack: 'TypeScript',
+    href: 'https://github.com/kodkode/usage-limits',
+  },
+  {
+    name: 'Portfolio',
+    description: 'This site — React, Tailwind CSS and Vite.',
+    stack: 'JavaScript · React',
+    href: 'https://github.com/kodkode/Portfolio',
   },
 ]
 
@@ -620,7 +677,7 @@ function Work() {
             <div className="lg:col-span-4">
               <p className="font-mono text-xs uppercase tracking-widest text-accent">Public source</p>
               <h3 className="mt-3 font-display text-3xl uppercase leading-none tracking-tight sm:text-4xl">
-                Smaller builds,<br />openly inspectable.
+                Everything public,<br />openly inspectable.
               </h3>
               <a
                 href={GITHUB_URL}
@@ -632,20 +689,23 @@ function Work() {
               </a>
             </div>
             <div className={`grid gap-px overflow-hidden border-2 border-ink bg-ink lg:col-span-8 ${PUBLIC_BUILDS.length > 1 ? 'sm:grid-cols-2' : ''}`}>
-              {PUBLIC_BUILDS.map((build) => (
+              {PUBLIC_BUILDS.map((build, i) => (
                 <a
                   key={build.name}
                   href={build.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group/build min-h-56 bg-paper p-6 transition-colors hover:bg-paper-2 sm:p-8"
+                  className={`group/build min-h-48 bg-paper p-6 transition-colors hover:bg-paper-2 sm:p-8 ${
+                    // an odd card out spans the row, so no empty cell shows through
+                    PUBLIC_BUILDS.length % 2 === 1 && i === PUBLIC_BUILDS.length - 1 ? 'sm:col-span-2' : ''
+                  }`}
                 >
                   <p className="font-mono text-xs uppercase tracking-widest text-muted">{build.stack}</p>
-                  <h4 className="mt-8 font-display text-3xl uppercase tracking-tight transition-colors group-hover/build:text-accent">
+                  <h4 className="mt-6 break-words font-display text-2xl uppercase tracking-tight transition-colors group-hover/build:text-accent sm:text-3xl">
                     {build.name}
                   </h4>
                   <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">{build.description}</p>
-                  <p className="mt-8 font-mono text-xs uppercase tracking-widest">
+                  <p className="mt-6 font-mono text-xs uppercase tracking-widest">
                     Inspect repository <span aria-hidden="true" className="text-accent">↗</span>
                   </p>
                 </a>
