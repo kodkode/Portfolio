@@ -55,7 +55,7 @@ const SECTIONS = [
 
 export default function Privacy() {
   useEffect(() => {
-    document.title = 'Privacy Policy — Michael'
+    document.title = 'Privacy Policy — KodKode.dev'
   }, [])
 
   return (
@@ -63,7 +63,7 @@ export default function Privacy() {
       <header className="border-b-2 border-ink bg-paper">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <a href="/" className="inline-flex min-h-11 items-center font-display text-sm tracking-tight uppercase" aria-label="Home">
-            MT<span className="text-accent">.</span>
+            KK<span className="text-accent">.</span>
           </a>
           <a href="/" className="link-under inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-widest">
             <span aria-hidden="true" className="mr-1 text-accent">←</span> Home
@@ -108,10 +108,10 @@ export default function Privacy() {
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-1 px-4 font-mono text-xs uppercase tracking-widest sm:flex-row sm:px-8">
           <p>© {new Date().getFullYear()} Michael</p>
           <p>
-            <a href="/support" className="link-under">App Support</a>
+            <a href="/support" className="link-under inline-flex min-h-11 items-center sm:min-h-0">App Support</a>
           </p>
           <p>
-            <a href="/" className="link-under">kodkode.dev</a>
+            <a href="/" className="link-under inline-flex min-h-11 items-center sm:min-h-0">kodkode.dev</a>
           </p>
         </div>
       </footer>

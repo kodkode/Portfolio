@@ -18,7 +18,7 @@ const CHECKLIST = [
 
 export default function Support() {
   useEffect(() => {
-    document.title = 'Support — Michael'
+    document.title = 'App Support — KodKode.dev'
   }, [])
 
   return (
@@ -26,7 +26,7 @@ export default function Support() {
       <header className="border-b-2 border-ink bg-paper">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
           <a href="/" className="inline-flex min-h-11 items-center font-display text-sm tracking-tight uppercase" aria-label="Home">
-            MT<span className="text-accent">.</span>
+            KK<span className="text-accent">.</span>
           </a>
           <a href="/" className="link-under inline-flex min-h-11 items-center font-mono text-xs uppercase tracking-widest">
             <span aria-hidden="true" className="mr-1 text-accent">←</span> Home
@@ -62,7 +62,7 @@ export default function Support() {
               <h2 className="font-mono text-xs uppercase tracking-widest text-muted">Prefer email?</h2>
               <a
                 href={`mailto:${SUPPORT_EMAIL}`}
-                className="link-under mt-3 inline-block break-all font-display text-xl uppercase tracking-tight sm:text-2xl"
+                className="link-under mt-1 inline-flex min-h-11 items-center break-all font-display text-xl uppercase tracking-tight sm:text-2xl"
               >
                 {SUPPORT_EMAIL}
               </a>
@@ -83,10 +83,10 @@ export default function Support() {
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-1 px-4 font-mono text-xs uppercase tracking-widest sm:flex-row sm:px-8">
           <p>© {new Date().getFullYear()} Michael</p>
           <p>
-            <a href="/privacy" className="link-under">Privacy Policy</a>
+            <a href="/privacy" className="link-under inline-flex min-h-11 items-center sm:min-h-0">Privacy Policy</a>
           </p>
           <p>
-            <a href="/" className="link-under">kodkode.dev</a>
+            <a href="/" className="link-under inline-flex min-h-11 items-center sm:min-h-0">kodkode.dev</a>
           </p>
         </div>
       </footer>

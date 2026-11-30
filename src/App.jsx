@@ -6,7 +6,7 @@ import { submitContactMessage } from './lib/contact'
  * ======================================================================== */
 
 const TICKER = [
-  'VOQAWISP → APP STORE',
+  'TEXTCLIPPER → PUBLIC BETA',
   'PRIVACY BY DEFAULT',
   'SELF-HOSTED EVERYTHING',
   'AUTOMATION THAT RUNS ITSELF',
@@ -18,6 +18,27 @@ const TICKER = [
 const PROJECTS = [
   {
     no: '01',
+    name: 'TextClipper',
+    kicker: 'SCREEN → TEXT',
+    lede: 'A macOS menu bar app for the text you can see but can’t select.',
+    body: 'Press a shortcut, drag a box around anything on screen — a paused video, a slide, a scanned PDF — and the text lands on the clipboard. Recognition runs on the Mac itself, so it works offline; an optional AI pass, using your own API key, takes on messy layouts and handwriting.',
+    highlights: [
+      'On-device OCR with instant clipboard copy — works offline',
+      'QR and barcode decoding, straight from the screen',
+      'Searchable capture history, synced across Macs over iCloud',
+    ],
+    meta: [
+      ['ROLE', 'Design & engineering'],
+      ['PLATFORM', 'macOS 14+'],
+      ['STACK', 'Swift · On-device OCR · iCloud · Sparkle'],
+      ['STATUS', 'Public beta · free download'],
+    ],
+    artifact: 'clip',
+    access: 'Download at textclipper.app',
+    href: 'https://textclipper.app',
+  },
+  {
+    no: '02',
     name: 'VoqaWisp',
     kicker: 'VOICE → TEXT',
     lede: 'A macOS & iOS transcription app that treats your voice like private data — because it is.',
@@ -31,13 +52,13 @@ const PROJECTS = [
       ['ROLE', 'Design & engineering'],
       ['PLATFORM', 'macOS · iOS'],
       ['STACK', 'Swift · SwiftUI · WhisperKit · Groq'],
-      ['STATUS', 'Heading to the App Store'],
+      ['STATUS', 'Private build'],
     ],
     artifact: 'waveform',
     access: 'Private build · walkthrough available',
   },
   {
-    no: '02',
+    no: '03',
     name: 'Passwards',
     kicker: 'ENCRYPTED VAULT',
     lede: 'A password manager built on one uncomfortable question: what happens when you forget the master password?',
@@ -57,7 +78,7 @@ const PROJECTS = [
     access: 'Private build · security notes available',
   },
   {
-    no: '03',
+    no: '04',
     name: 'Automation Suite',
     kicker: 'SELF-HOSTED TOOLS',
     lede: 'A growing collection of tools that do the boring work while I do something else.',
@@ -80,12 +101,6 @@ const PROJECTS = [
 ]
 
 const PUBLIC_BUILDS = [
-  {
-    name: 'SuperNote',
-    description: 'A deliberately simple native notes app for macOS.',
-    stack: 'Swift · macOS',
-    href: 'https://github.com/kodkode/SuperNote',
-  },
   {
     name: 'FocusTimer',
     description: 'A focused macOS timer built as a small, complete product.',
@@ -152,7 +167,7 @@ const NAV = [
 ]
 
 // Public contact address. Leave empty to hide every email link on the page.
-const EMAIL = ''
+const EMAIL = 'michael@kodkode.dev'
 const GITHUB_URL = 'https://github.com/kodkode'
 
 /* ===========================================================================
@@ -245,6 +260,48 @@ function useClock() {
  * Project artifacts — one hand-drawn SVG schematic per project
  * ======================================================================== */
 
+const CLIP_LINES = [70, 96, 84, 58, 90, 76]
+
+function ClipArtifact() {
+  return (
+    <svg viewBox="0 0 300 180" className="h-full w-full" aria-hidden="true">
+      <text x="8" y="18" className="fill-muted" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+        fig. 1 — seen, then copied
+      </text>
+      {/* the screen: text you can see but not select */}
+      <rect x="12" y="34" width="150" height="104" fill="none" className="stroke-ink" strokeWidth="2" />
+      {CLIP_LINES.map((w, i) => {
+        const picked = i >= 2 && i <= 4
+        return (
+          <rect
+            key={i}
+            x="24"
+            y={46 + i * 14}
+            width={w}
+            height="5"
+            rx="1"
+            className={picked ? 'fill-ink' : 'fill-muted'}
+            opacity={picked ? 1 : 0.45}
+          />
+        )
+      })}
+      {/* the selection box */}
+      <rect x="18" y="68" width="112" height="40" fill="none" className="stroke-accent flow-dash" strokeWidth="2" />
+      {/* → the clipboard */}
+      <path d="M172 88 H204" fill="none" className="stroke-ink flow-dash" strokeWidth="1.5" />
+      <path d="M200 82 L208 88 L200 94" fill="none" className="stroke-ink" strokeWidth="1.5" />
+      <rect x="222" y="48" width="62" height="80" fill="none" className="stroke-ink" strokeWidth="2" />
+      <rect x="240" y="42" width="26" height="12" className="fill-ink" />
+      {[40, 28, 44].map((w, i) => (
+        <rect key={i} x="232" y={72 + i * 14} width={w} height="5" rx="1" className="fill-accent" />
+      ))}
+      <text x="12" y="168" className="fill-muted" fontSize="9" fontFamily="IBM Plex Mono, monospace">
+        shortcut → drag → paste.
+      </text>
+    </svg>
+  )
+}
+
 const WAVE_HEIGHTS = [
   14, 32, 52, 38, 64, 90, 70, 44, 58, 82, 96, 60, 36, 50, 74, 88, 56, 30, 46, 68,
   84, 52, 26, 42, 62, 78, 48, 22, 38, 56,
@@ -255,7 +312,7 @@ function WaveformArtifact() {
   return (
     <svg viewBox="0 0 300 180" className="h-full w-full" aria-hidden="true">
       <text x="8" y="18" className="fill-muted" fontSize="9" fontFamily="IBM Plex Mono, monospace">
-        fig. 1 — speech, kept local
+        fig. 2 — speech, kept local
       </text>
       {WAVE_HEIGHTS.map((h, i) => (
         <rect
@@ -281,7 +338,7 @@ function DialArtifact() {
   return (
     <svg viewBox="0 0 300 180" className="h-full w-full" aria-hidden="true">
       <text x="8" y="18" className="fill-muted" fontSize="9" fontFamily="IBM Plex Mono, monospace">
-        fig. 2 — the vault dial
+        fig. 3 — the vault dial
       </text>
       <circle cx="90" cy="90" r="52" fill="none" className="stroke-ink" strokeWidth="2" />
       <circle cx="90" cy="90" r="40" fill="none" className="stroke-muted" strokeWidth="1" strokeDasharray="2 4" />
@@ -314,7 +371,7 @@ function NodesArtifact() {
   return (
     <svg viewBox="0 0 300 180" className="h-full w-full" aria-hidden="true">
       <text x="8" y="18" className="fill-muted" fontSize="9" fontFamily="IBM Plex Mono, monospace">
-        fig. 3 — while you sleep
+        fig. 4 — while you sleep
       </text>
       <path d="M40 90 H110" fill="none" className="stroke-ink flow-dash" strokeWidth="1.5" />
       <path d="M130 90 H200" fill="none" className="stroke-ink flow-dash" strokeWidth="1.5" />
@@ -338,6 +395,7 @@ function NodesArtifact() {
 }
 
 const ARTIFACTS = {
+  clip: ClipArtifact,
   waveform: WaveformArtifact,
   dial: DialArtifact,
   nodes: NodesArtifact,
@@ -353,7 +411,7 @@ function TopBar() {
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
         <a href="#top" className="inline-flex min-h-11 items-center font-display text-sm tracking-tight uppercase" aria-label="Back to top">
-          MT<span className="text-accent">.</span>
+          KK<span className="text-accent">.</span>
         </a>
         <nav aria-label="Primary">
           <ul className="flex items-center gap-4 sm:gap-8">
@@ -387,7 +445,7 @@ function Hero() {
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex items-baseline justify-between border-b border-ink/20 py-4">
           <p className="hero-in font-mono text-xs uppercase tracking-widest text-muted" style={{ animationDelay: '60ms' }}>
-            Portfolio — 2026 edition
+            Portfolio — {new Date().getFullYear()} edition
           </p>
           <p className="hero-in hidden font-mono text-xs uppercase tracking-widest text-muted sm:block" style={{ animationDelay: '60ms' }}>
             Developer & IT systems engineer
@@ -468,7 +526,7 @@ function SectionHeader({ no, title, note, invert = false }) {
       <h2 className="font-display text-4xl uppercase leading-none tracking-tight sm:text-6xl">{title}</h2>
       <div className="shrink-0 text-right">
         <p className={`font-display text-xl sm:text-2xl ${invert ? 'text-accent' : 'text-accent'}`}>{no}</p>
-        {note && <p className={`mt-1 font-mono text-xs uppercase tracking-widest ${invert ? 'text-paper/60' : 'text-muted'}`}>{note}</p>}
+        {note && <p className={`mt-1 hidden font-mono text-xs uppercase tracking-widest md:block ${invert ? 'text-paper/60' : 'text-muted'}`}>{note}</p>}
       </div>
     </Reveal>
   )
@@ -492,7 +550,7 @@ function ProjectSpread({ project, flip }) {
       <div className={`mt-8 grid gap-10 lg:grid-cols-12 ${flip ? '' : ''}`}>
         {/* main column */}
         <div className={`lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
-          <h3 className="font-display text-5xl uppercase leading-[0.9] tracking-tight transition-colors duration-300 group-hover:text-accent sm:text-7xl">
+          <h3 className="font-display text-[11.5vw] uppercase leading-[0.9] tracking-tight transition-colors duration-300 group-hover:text-accent sm:text-7xl">
             {project.name}
           </h3>
           <p className="mt-6 max-w-xl font-serif text-2xl italic leading-snug sm:text-3xl">{project.lede}</p>
@@ -551,7 +609,7 @@ function Work() {
     <section id="work" className="scroll-mt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="pt-16 sm:pt-24">
-          <SectionHeader no="01" title="Selected Work" note="Three systems, built end to end" />
+          <SectionHeader no="01" title="Selected Work" note="Four systems, built end to end" />
         </div>
         {PROJECTS.map((p, i) => (
           <ProjectSpread key={p.name} project={p} flip={i % 2 === 1} />
@@ -573,7 +631,7 @@ function Work() {
                 Browse the GitHub profile <span aria-hidden="true" className="text-accent">↗</span>
               </a>
             </div>
-            <div className="grid gap-px overflow-hidden border-2 border-ink bg-ink sm:grid-cols-2 lg:col-span-8">
+            <div className={`grid gap-px overflow-hidden border-2 border-ink bg-ink lg:col-span-8 ${PUBLIC_BUILDS.length > 1 ? 'sm:grid-cols-2' : ''}`}>
               {PUBLIC_BUILDS.map((build) => (
                 <a
                   key={build.name}
@@ -799,7 +857,7 @@ export function ContactForm({
               disabled={busy}
               autoComplete={field.autoComplete}
               placeholder={field.placeholder}
-              className="mt-2 w-full border-b-2 border-ink bg-transparent py-2 text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none disabled:opacity-50"
+              className="mt-2 w-full border-b-2 border-ink bg-transparent py-2 text-ink placeholder:text-muted focus:border-accent focus:outline-none disabled:opacity-50"
             />
           </label>
         ))}
@@ -835,7 +893,7 @@ export function ContactForm({
           required
           disabled={busy}
           placeholder={placeholder}
-          className="mt-2 w-full resize-y border-b-2 border-ink bg-transparent py-2 text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none disabled:opacity-50"
+          className="mt-2 w-full resize-y border-b-2 border-ink bg-transparent py-2 text-ink placeholder:text-muted focus:border-accent focus:outline-none disabled:opacity-50"
         />
       </label>
 
@@ -899,7 +957,7 @@ function Contact() {
                   <p className="font-mono text-xs uppercase tracking-widest text-muted">Prefer email?</p>
                   <a
                     href={`mailto:${EMAIL}`}
-                    className="email-giant mt-3 block max-w-full break-words font-display text-[clamp(1rem,3.1vw,2.5rem)] uppercase leading-none tracking-tight"
+                    className="email-giant mt-1 block max-w-full break-words py-3.5 font-display text-[clamp(1rem,3.1vw,2.5rem)] uppercase leading-none tracking-tight"
                   >
                     {EMAIL}
                   </a>
@@ -947,9 +1005,9 @@ function Contact() {
           <p>© {new Date().getFullYear()} Michael</p>
           <p className="text-paper/60">Designed & built by hand — React, Tailwind, stubbornness</p>
           <p>
-            <a href="/support" className="link-under">App Support</a>
+            <a href="/support" className="link-under inline-flex min-h-11 items-center sm:min-h-0">App Support</a>
             <span aria-hidden="true" className="mx-2 text-paper/40">·</span>
-            <a href="/privacy" className="link-under">Privacy</a>
+            <a href="/privacy" className="link-under inline-flex min-h-11 items-center sm:min-h-0">Privacy</a>
           </p>
           <p>
             exit 0 <span className="text-accent">■</span>

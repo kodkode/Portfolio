@@ -15,6 +15,7 @@ Vercel with a serverless contact form backed by Neon Postgres.
 | Hosting   | Vercel (static build + serverless functions)             |
 | Database  | Neon Postgres, attached through the Vercel Marketplace   |
 | Analytics | Vercel Web Analytics                                     |
+| Fonts     | Bundled with the site via Fontsource (no third-party requests) |
 
 ## Local development
 
@@ -34,10 +35,26 @@ npx vercel dev
 Other scripts:
 
 ```bash
-npm run build     # production build into dist/
+npm run build     # production build into dist/, one HTML file per page
 npm run preview   # serve the built output
 npm run lint      # oxlint
 ```
+
+## Pages
+
+| Path       | Component          | HTML file           |
+| ---------- | ------------------ | ------------------- |
+| `/`        | `src/App.jsx`      | `dist/index.html`   |
+| `/support` | `src/Support.jsx`  | `dist/support.html` |
+| `/privacy` | `src/Privacy.jsx`  | `dist/privacy.html` |
+| anything else | `src/NotFound.jsx` | `dist/404.html`  |
+
+`scripts/pages.mjs` runs at the end of every `vite build` (as a plugin in
+`vite.config.js`) and writes the extra HTML files:
+copies of `index.html` with each page's own title, description, canonical URL
+and link-preview tags. To add a page, add its component to `ROUTES` in
+`src/main.jsx`, an entry in `scripts/pages.mjs`, a rewrite in `vercel.json` and
+a line in `public/sitemap.xml`.
 
 ## Contact form
 
