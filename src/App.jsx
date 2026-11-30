@@ -509,25 +509,24 @@ function Hero() {
           </p>
         </div>
 
-        <div ref={parallaxRef} className="py-14 sm:py-20 lg:py-24">
-          <h1 aria-label="KodKode.dev" className="font-display uppercase leading-[0.86] tracking-tight">
-            <span aria-hidden="true" className="hero-in block text-[15.5vw] sm:text-[13vw] lg:text-[10.5rem]" style={{ animationDelay: '150ms' }}>
-              KodKode
-            </span>
-            <span aria-hidden="true" className="hero-in text-outline block text-[15.5vw] sm:text-[13vw] lg:text-[10.5rem]" style={{ animationDelay: '280ms' }}>
-              .dev
-            </span>
+        <div ref={parallaxRef} className="py-12 sm:py-16 lg:py-20">
+          {/* the wordmark, small — the pitch below is the headline */}
+          <p className="hero-in font-display text-2xl uppercase leading-none tracking-tight sm:text-3xl" style={{ animationDelay: '150ms' }}>
+            KodKode<span className="text-accent">.dev</span>
+          </p>
+
+          <h1 className="hero-in mt-8 max-w-5xl text-[9.5vw] font-semibold leading-[1.04] tracking-tight sm:mt-10 sm:text-6xl lg:text-7xl" style={{ animationDelay: '280ms' }}>
+            I build <em className="font-serif font-normal italic text-accent">automation</em> that runs itself,{' '}
+            <em className="font-serif font-normal italic text-accent">native apps</em> for Apple platforms, and{' '}
+            <em className="font-serif font-normal italic text-accent">AI-assisted workflows</em>.
           </h1>
 
-          <div className="mt-12 grid gap-10 sm:mt-16 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-[1fr_auto] lg:items-end">
             <div className="hero-in max-w-2xl" style={{ animationDelay: '420ms' }}>
-              <p className="text-xl leading-snug sm:text-2xl">
-                I build <em className="font-serif italic text-accent">automation</em> that runs itself,{' '}
-                <em className="font-serif italic text-accent">native apps</em> for Apple platforms, and{' '}
-                <em className="font-serif italic text-accent">AI-assisted workflows</em> — from the
-                enterprise server room to the App Store.
+              <p className="text-lg leading-snug text-ink-2 sm:text-xl">
+                From the enterprise server room to the App Store.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-7 flex flex-wrap gap-3">
                 <a
                   href="#work"
                   className="inline-flex min-h-11 items-center gap-3 border-2 border-ink bg-ink px-5 py-2.5 font-mono text-xs uppercase tracking-widest text-paper transition-colors hover:bg-accent hover:text-ink"
@@ -688,29 +687,27 @@ function Work() {
                 Browse the GitHub profile <span aria-hidden="true" className="text-accent">↗</span>
               </a>
             </div>
-            <div className={`grid gap-px overflow-hidden border-2 border-ink bg-ink lg:col-span-8 ${PUBLIC_BUILDS.length > 1 ? 'sm:grid-cols-2' : ''}`}>
-              {PUBLIC_BUILDS.map((build, i) => (
-                <a
-                  key={build.name}
-                  href={build.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`group/build min-h-48 bg-paper p-6 transition-colors hover:bg-paper-2 sm:p-8 ${
-                    // an odd card out spans the row, so no empty cell shows through
-                    PUBLIC_BUILDS.length % 2 === 1 && i === PUBLIC_BUILDS.length - 1 ? 'sm:col-span-2' : ''
-                  }`}
-                >
-                  <p className="font-mono text-xs uppercase tracking-widest text-muted">{build.stack}</p>
-                  <h4 className="mt-6 break-words font-display text-2xl uppercase tracking-tight transition-colors group-hover/build:text-accent sm:text-3xl">
-                    {build.name}
-                  </h4>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-2">{build.description}</p>
-                  <p className="mt-6 font-mono text-xs uppercase tracking-widest">
-                    Inspect repository <span aria-hidden="true" className="text-accent">↗</span>
-                  </p>
-                </a>
+            {/* one compact row per repository */}
+            <ul className="border-t-2 border-ink lg:col-span-8">
+              {PUBLIC_BUILDS.map((build) => (
+                <li key={build.name} className="border-b border-ink/20">
+                  <a
+                    href={build.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group/build grid gap-x-6 gap-y-1 py-4 transition-colors hover:bg-paper-2 sm:grid-cols-[11.5rem_1fr_auto] sm:items-baseline sm:px-3"
+                  >
+                    <span className="font-display text-lg uppercase leading-tight tracking-tight transition-colors group-hover/build:text-accent">
+                      {build.name}
+                    </span>
+                    <span className="text-sm leading-snug text-ink-2">{build.description}</span>
+                    <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                      {build.stack} <span aria-hidden="true" className="text-accent">↗</span>
+                    </span>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </Reveal>
       </div>
